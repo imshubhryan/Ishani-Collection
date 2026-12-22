@@ -1,0 +1,114 @@
+:root {
+  /* Ishani Collection — Luxury Textile Identity: Plum × Dusty Rose × Pearl */
+  --color-bg: #f7f1ec;            /* Pearl primary background */
+  --color-surface: #fbf8f5;       /* Soft Pearl elevated surface for cards & forms */
+  --color-surface-subtle: #e8d6d8;/* Dusty Rose alternating bands & soft surfaces */
+  --color-surface-hover: #dfd0d2;
+  --color-logo-plate: #f7f1ec;    /* Pearl */
+
+  --color-text: #29232a;          /* Charcoal primary typography & icons */
+  --color-text-secondary: #4a3f4b;
+  --color-text-muted: #6e616d;
+  --color-text-inverse: #f7f1ec;  /* Pearl on Deep Plum / Charcoal */
+
+  --color-border: rgba(166, 111, 131, 0.28);
+  --color-border-strong: rgba(41, 35, 42, 0.32);
+
+  --color-primary: #48243e;       /* Deep Plum primary brand action */
+  --color-primary-hover: #381b30; /* Deeper Plum hover */
+  --color-primary-tint: rgba(72, 36, 62, 0.1);
+  --color-primary-border: rgba(72, 36, 62, 0.36);
+
+  --color-royal: #48243e;
+  --color-royal-text: #48243e;
+  --color-royal-tint: rgba(72, 36, 62, 0.1);
+  --color-royal-border: rgba(72, 36, 62, 0.36);
+
+  --color-accent: #a66f83;        /* Muted Mauve editorial accent */
+  --color-accent-tint: rgba(166, 111, 131, 0.14);
+  --color-accent-border: rgba(166, 111, 131, 0.42);
+
+  --color-sale: #48243e;
+  --color-sale-bg: #e8d6d8;
+  --color-sale-border: rgba(166, 111, 131, 0.45);
+
+  --color-success: #1f5e45;
+  --color-success-bg: #dce8e1;
+  --color-success-border: #a7c4b5;
+
+  --color-error: #9e2a22;
+  --color-error-bg: #f2deda;
+  --color-error-border: #d8ada7;
+
+  --color-warning: #825314;
+  --color-warning-bg: #efe2cf;
+  --color-warning-border: #d5ba92;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+  --text-card-title: clamp(1rem, 1.35vw, 1.25rem);        /* 16px - 20px */
+  --text-section: clamp(1.375rem, 2.2vw, 1.875rem);       /* 22px - 30px */
+  --text-page: clamp(1.75rem, 3vw, 2.375rem);             /* 28px - 38px */
+  --text-hero: clamp(2.125rem, 4.5vw, 3.5rem);            /* 34px - 56px */
+  --text-display: var(--text-hero);
+
+  /* Line Heights & Tracking */
+  --leading-tight: 1.14;
+  --leading-snug: 1.28;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --tracking-tight: -0.015em;
+  --tracking-eyebrow: 0.12em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+
+  /* Architectural Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-none: none;
+  --shadow-subtle: 0 2px 10px rgba(37, 41, 35, 0.06);
+  --shadow-drawer: 0 12px 28px rgba(37, 41, 35, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(89, 98, 75, 0.26);
+
+  /* Layout & Breakpoints (mobile-first: 480px, 768px, 1024px, 1280px) */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --container-max: 1320px;
+  --header-height: 68px;
+  --bottom-nav-height: 62px;
+  --touch-target: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion */
+  --ease-standard: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-image: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}

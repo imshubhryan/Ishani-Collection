@@ -1,0 +1,63 @@
+const DANGEROUS_BLOCK_TAGS =
+  /<\/?(script|iframe|object|embed|applet|style|link|meta|base|form|input|button|textarea|select|svg|math)[^>]*>[\s\S]*?<\/\1>|<\/?(script|iframe|object|embed|applet|style|link|meta|base|form|input|button|textarea|select|svg|math)\b[^>]*\/?>/gi;
+
+const EVENT_HANDLER_ATTRS = /\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi;
+const DANGEROUS_URI_ATTRS =
+  /(href|src|action|formaction)\s*=\s*(?:"\s*(?:javascript|vbscript|data\s*:\s*text\/html)[^"]*"|'\s*(?:javascript|vbscript|data\s*:\s*text\/html)[^']*'|[^\s>]*javascript:[^\s>]*)/gi;
+
+const ALLOWED_TAGS = new Set([
+  "p",
+  "br",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "strong",
+  "b",
+  "em",
+  "i",
+  "ul",
+  "ol",
+  "li",
+  "a",
+  "blockquote",
+  "code",
+  "pre",
+  "hr",
+]);
+
+export const sanitizeContentBody = (raw: string): string => {
+  let cleaned = raw.replace(/\r\n/g, "\n");
+  cleaned = cleaned.replace(DANGEROUS_BLOCK_TAGS, "");
+  cleaned = cleaned.replace(EVENT_HANDLER_ATTRS, "");
+  cleaned = cleaned.replace(DANGEROUS_URI_ATTRS, "");
+
+  // Strip any remaining disallowed HTML tags while keeping their inner text
+  cleaned = cleaned.replace(/<\/?([a-zA-Z0-9-]+)([^>]*)>/g, (full, tagName: string) => {
+    const lower = tagName.toLowerCase();
+    if (!ALLOWED_TAGS.has(lower)) {
+      return "";
+    }
+    if (full.startsWith("</")) {
+      return `</${lower}>`;
+    }
+    if (lower === "a") {
+      const hrefMatch = full.match(/href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      const href = (hrefMatch?.[1] ?? hrefMatch?.[2] ?? "").trim();
+      const isSafeHref =
+        href.startsWith("https://") ||
+        href.startsWith("http://") ||
+        (href.startsWith("/") && !href.startsWith("//")) ||
+        href.startsWith("mailto:");
+      return isSafeHref
+        ? `<a href="${href.replace(/"/g, "&quot;")}" rel="noopener noreferrer">`
+        : "<a>";
+    }
+    if (lower === "br" || lower === "hr") {
+      return `<${lower} />`;
+    }
+    return `<${lower}>`;
+  });
+
+  return cleaned.trim();
+};

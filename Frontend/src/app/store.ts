@@ -1,23 +1,23 @@
-import { configureStore, createSlice } from "@reduxjs/toolkit";
-
-interface AppState {
-  initialized: boolean;
-}
-
-const initialState: AppState = {
-  initialized: true,
-};
-
-const appSlice = createSlice({
-  name: "app",
-  initialState,
-  reducers: {},
-});
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer, { clearSession } from "../features/auth/state/authSlice";
+import {
+  notificationReducer,
+  resetNotifications,
+} from "../features/notifications/notificationSlice";
+import { disconnectNotificationSocket } from "../features/notifications/socketClient";
+import { setUnauthorizedHandler } from "../features/shared/api/apiClient";
 
 export const store = configureStore({
   reducer: {
-    app: appSlice.reducer,
+    auth: authReducer,
+    notifications: notificationReducer,
   },
+});
+
+setUnauthorizedHandler(() => {
+  disconnectNotificationSocket();
+  store.dispatch(resetNotifications());
+  store.dispatch(clearSession());
 });
 
 export type RootState = ReturnType<typeof store.getState>;
